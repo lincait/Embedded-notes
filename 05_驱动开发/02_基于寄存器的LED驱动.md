@@ -46,7 +46,7 @@ void writeb(u8 value, volatile void __iomem *addr);
 
 将 8 位值 `value` 写到 I/O 地址 `addr` 所指的寄存器，无返回值。`writew()` 写入 16 位，`writel()` 写入 32 位，参数顺序相同。
 
-## GPIO1_DR 为什么要先读再写
+## GPIO1_DR 先读再写
 
 ALPHA 板的 LED 接 `GPIO1_IO03`，低电平点亮。要让下面的写寄存器操作控制 LED，先打开 GPIO1 控制器的时钟，再把引脚选为 GPIO 功能，并把 GPIO1 的第 3 路设为输出。此时改 `GPIO1_DR` 的第 3 位，就能改这一路的输出电平。
 
